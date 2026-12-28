@@ -35,12 +35,12 @@
 - [x] Create SOP.md.
 - [x] Create PRD.md.
 - [x] Create ARCHITECTURE.md.
-- [ ] Create MASTER_TRACKER.md in the repository.
-- [ ] Create Architecture Decision Record.
-- [ ] Create `.gitignore`.
-- [ ] Create `.env.example`.
-- [ ] Review and commit documentation.
-- [ ] Push initial documentation to GitHub.
+- [x] Create MASTER_TRACKER.md in the repository.
+- [x] Create Architecture Decision Record.
+- [x] Create `.gitignore`.
+- [x] Create `.env.example`.
+- [x] Review and commit documentation.
+- [x] Push initial documentation to GitHub.
 
 ### Milestone 2: Frontend Foundation
 
