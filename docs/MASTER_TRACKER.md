@@ -1,8 +1,8 @@
 # SolarSphere — Master Project Tracker
 
-**Version:** 1.1  
-**Project Status:** Phase 1 — In Progress  
-**Last Updated:** 28 December 2026
+**Version:** 1.2
+**Project Status:** Phase 1 — Integration and Review
+**Last Updated:** 31 December 2026
 
 ## Status Definitions
 
@@ -44,56 +44,56 @@
 
 ### Milestone 2: Frontend Foundation
 
-- [ ] Initialize Next.js with TypeScript.
-- [ ] Configure Tailwind CSS.
-- [ ] Create application layout.
-- [ ] Create Home page.
-- [ ] Create Sign In page.
-- [ ] Create Sign Up page.
-- [ ] Create Dashboard page.
+- [x] Initialize Next.js with TypeScript.
+- [x] Configure Tailwind CSS.
+- [x] Create application layout.
+- [x] Create Home page.
+- [x] Create Sign In page.
+- [x] Create Sign Up page.
+- [x] Create Dashboard page.
 - [ ] Verify responsive layout and navigation.
 
 ### Milestone 3: Backend Foundation
 
-- [ ] Set up Python environment.
-- [ ] Install FastAPI and core dependencies.
-- [ ] Create backend application structure.
-- [ ] Implement health-check endpoint.
-- [ ] Configure environment variables.
-- [ ] Configure CORS.
-- [ ] Verify API documentation.
+- [x] Set up Python environment.
+- [x] Install FastAPI and core dependencies.
+- [x] Create backend application structure.
+- [x] Implement health-check endpoint.
+- [x] Configure environment variables.
+- [x] Configure CORS.
+- [x] Verify API documentation.
 
 ### Milestone 4: Supabase and Authentication
 
-- [ ] Create Supabase project.
-- [ ] Configure authentication settings.
-- [ ] Connect frontend to Supabase Auth.
-- [ ] Implement registration.
-- [ ] Implement sign-in.
-- [ ] Implement sign-out.
-- [ ] Implement session handling.
-- [ ] Implement FastAPI access-token validation.
-- [ ] Protect authenticated endpoints.
-- [ ] Configure database authorization and RLS.
+- [x] Create Supabase project.
+- [x] Configure authentication settings.
+- [x] Connect frontend to Supabase Auth.
+- [x] Implement registration.
+- [x] Implement sign-in.
+- [x] Implement sign-out.
+- [x] Implement session handling.
+- [x] Implement FastAPI access-token validation.
+- [x] Protect authenticated endpoints.
+- [x] Configure database authorization and RLS.
 
 ### Milestone 5: Database and Property Management
 
-- [ ] Define initial database schema.
-- [ ] Configure SQLAlchemy.
-- [ ] Configure Alembic.
-- [ ] Create initial migration.
-- [ ] Implement property creation.
-- [ ] Implement property retrieval.
-- [ ] Implement property updates.
-- [ ] Implement property deletion.
-- [ ] Enforce authenticated ownership.
-- [ ] Write database and API tests.
+- [x] Define initial database schema.
+- [x] Configure SQLAlchemy.
+- [x] Configure Alembic.
+- [x] Create initial migration.
+- [x] Implement property creation.
+- [x] Implement property retrieval.
+- [x] Implement property updates.
+- [x] Implement property deletion.
+- [x] Enforce authenticated ownership.
+- [x] Write database and API tests.
 
 ### Milestone 6: Integration and Review
 
-- [ ] Connect frontend to backend.
-- [ ] Verify registration-to-property workflow.
-- [ ] Test authorization boundaries.
+- [x] Connect frontend to backend.
+- [x] Verify registration-to-property workflow.
+- [ ] Test authorization boundaries end-to-end.
 - [ ] Test validation and error handling.
 - [ ] Update documentation.
 - [ ] Resolve critical defects.
@@ -161,8 +161,18 @@
 
 ## Current Position
 
-**Phase:** 1 — Engineering Foundation and User Accounts  
-**Current milestone:** 1 — Repository and Environment  
-**Next task:** Create ADR-001 documenting the approved technology stack and authentication decision.
+**Phase:** 1 — Engineering Foundation and User Accounts
+
+**Completed milestones:**
+- Milestone 1 — Repository and Environment
+- Milestone 3 — Backend Foundation
+- Milestone 4 — Supabase and Authentication
+- Milestone 5 — Database and Property Management
+
+**Milestone 2:** Frontend Foundation — one task remaining (responsive layout and navigation review).
+
+**Current milestone:** 6 — Integration and Review
+
+**Next task:** Complete responsive frontend review, followed by authorization testing, validation review, documentation updates, and final Phase 1 acceptance.
 
 **Phase 1 completion requires all six milestones to pass their acceptance criteria.**
