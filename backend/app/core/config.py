@@ -8,6 +8,9 @@ class Settings(BaseSettings):
     API_V1_PREFIX: str = "/api/v1"
 
     DATABASE_URL: str | None = None
+    MIGRATION_DATABASE_URL: str | None = None
+    SUPABASE_URL: str
+    SUPABASE_PUBLISHABLE_KEY: str
 
     model_config = SettingsConfigDict(
         env_file=".env",

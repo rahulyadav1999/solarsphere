@@ -1,7 +1,51 @@
 
+"use client";
+
+import { useRouter } from "next/navigation";
+import { FormEvent, useState } from "react";
 import Link from "next/link";
+import { supabase } from "@/lib/supabase/client";
 
 export default function SignInPage() {
+    const [loading, setLoading] = useState(false);
+    const router = useRouter();
+    const [error, setError] = useState("");
+    const [success, setSuccess] = useState("");
+
+    async function handleSignIn(event: FormEvent<HTMLFormElement>) {
+        event.preventDefault();
+
+        const form = event.currentTarget;
+
+        setError("");
+        setSuccess("");
+        setLoading(true);
+
+        const formData = new FormData(form);
+        const email = String(formData.get("email") || "").trim();
+        const password = String(formData.get("password") || "");
+
+        try {
+            const { error: signInError } =
+                await supabase.auth.signInWithPassword({
+                    email,
+                    password,
+                });
+
+            if (signInError) {
+                setError(signInError.message);
+                return;
+            }
+
+            router.replace("/dashboard");
+            form.reset();
+        } catch {
+            setError("Something went wrong. Please try again.");
+        } finally {
+            setLoading(false);
+        }
+    }
+
     return (
         <main className="min-h-screen bg-[#F5F2E9]">
             <header className="px-6 py-6 lg:px-12">
@@ -17,7 +61,6 @@ export default function SignInPage() {
 
             <section className="mx-auto flex max-w-6xl items-center justify-center px-6 py-12 lg:py-20">
                 <div className="grid w-full overflow-hidden rounded-3xl border border-[#E5E4DA] bg-white shadow-sm lg:grid-cols-2">
-
                     <div className="flex flex-col justify-between bg-[#153D32] p-10 text-white lg:p-14">
                         <div>
                             <p className="text-xs font-semibold tracking-[0.2em] text-[#D5E66B]">
@@ -55,7 +98,7 @@ export default function SignInPage() {
                             Sign in to continue to your account.
                         </p>
 
-                        <form className="mt-9 space-y-5">
+                        <form onSubmit={handleSignIn} className="mt-9 space-y-5">
                             <div>
                                 <label
                                     htmlFor="email"
@@ -63,6 +106,7 @@ export default function SignInPage() {
                                 >
                                     Email address
                                 </label>
+
                                 <input
                                     id="email"
                                     name="email"
@@ -83,12 +127,9 @@ export default function SignInPage() {
                                         Password
                                     </label>
 
-                                    <Link
-                                        href="/forgot-password"
-                                        className="text-xs font-medium text-[#45644F] hover:underline"
-                                    >
-                                        Forgot password?
-                                    </Link>
+                                    <span className="text-xs text-[#A0A69F]">
+                                        Password reset coming soon
+                                    </span>
                                 </div>
 
                                 <input
@@ -102,12 +143,27 @@ export default function SignInPage() {
                                 />
                             </div>
 
+                            {error && (
+                                <p role="alert" className="rounded-xl bg-red-50 p-3 text-sm text-red-700">
+                                    {error}
+                                </p>
+                            )}
+
+                            {success && (
+                                <p role="status" className="rounded-xl bg-green-50 p-3 text-sm text-green-800">
+                                    {success}
+                                </p>
+                            )}
+
                             <button
                                 type="submit"
-                                className="w-full rounded-full bg-[#153D32] px-5 py-3.5 text-sm font-semibold text-white transition hover:bg-[#245B49]"
+                                disabled={loading}
+                                className="w-full rounded-full bg-[#153D32] px-5 py-3.5 text-sm font-semibold text-white transition hover:bg-[#245B49] disabled:cursor-not-allowed disabled:opacity-60"
                             >
-                                Sign in
-                                <span className="ml-2" aria-hidden="true">↗</span>
+                                {loading ? "Signing in..." : "Sign in"}
+                                {!loading && (
+                                    <span className="ml-2" aria-hidden="true">↗</span>
+                                )}
                             </button>
                         </form>
 
@@ -125,7 +181,6 @@ export default function SignInPage() {
                             Secure access to your SolarSphere workspace.
                         </p>
                     </div>
-
                 </div>
             </section>
         </main>

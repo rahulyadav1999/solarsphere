@@ -1,7 +1,62 @@
 
+"use client";
+
+import { FormEvent, useState } from "react";
 import Link from "next/link";
+import { supabase } from "@/lib/supabase/client";
 
 export default function SignUpPage() {
+    const [loading, setLoading] = useState(false);
+    const [error, setError] = useState("");
+    const [success, setSuccess] = useState("");
+
+
+async function handleSignUp(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+
+    const form = event.currentTarget;
+
+    setError("");
+    setSuccess("");
+    setLoading(true);
+
+    const formData = new FormData(form);
+    const fullName = String(formData.get("fullName") || "").trim();
+    const email = String(formData.get("email") || "").trim();
+    const password = String(formData.get("password") || "");
+
+    try {
+        const { data, error: signUpError } = await supabase.auth.signUp({
+            email,
+            password,
+            options: {
+                data: {
+                    full_name: fullName,
+                },
+            },
+        });
+
+        if (signUpError) {
+            setError(signUpError.message);
+            return;
+        }
+
+        if (data.session) {
+            setSuccess("Your account has been created and you are signed in.");
+        } else {
+            setSuccess(
+                "Your account has been created. Please check your email for a verification link."
+            );
+        }
+
+        form.reset();
+    } catch {
+        setError("Something went wrong. Please try again.");
+    } finally {
+        setLoading(false);
+    }
+}
+
     return (
         <main className="min-h-screen bg-[#F5F2E9]">
             <header className="px-6 py-6 lg:px-12">
@@ -17,17 +72,14 @@ export default function SignUpPage() {
 
             <section className="mx-auto flex max-w-6xl items-center justify-center px-6 py-12 lg:py-20">
                 <div className="grid w-full overflow-hidden rounded-3xl border border-[#E5E4DA] bg-white shadow-sm lg:grid-cols-2">
-
                     <div className="flex flex-col justify-between bg-[#153D32] p-10 text-white lg:p-14">
                         <div>
                             <p className="text-xs font-semibold tracking-[0.2em] text-[#D5E66B]">
                                 YOUR SOLAR JOURNEY STARTS HERE
                             </p>
-
                             <h1 className="mt-8 max-w-md text-4xl font-medium leading-tight tracking-tight lg:text-5xl">
                                 A smarter way to understand your solar potential.
                             </h1>
-
                             <p className="mt-6 max-w-md leading-8 text-[#D0DCD2]">
                                 Explore your rooftop potential, understand your investment,
                                 and make informed energy decisions with SolarSphere.
@@ -55,12 +107,9 @@ export default function SignUpPage() {
                             Create an account to begin your solar journey.
                         </p>
 
-                        <form className="mt-9 space-y-5">
+                        <form onSubmit={handleSignUp} className="mt-9 space-y-5">
                             <div>
-                                <label
-                                    htmlFor="fullName"
-                                    className="mb-2 block text-sm font-medium text-[#252C28]"
-                                >
+                                <label htmlFor="fullName" className="mb-2 block text-sm font-medium text-[#252C28]">
                                     Full name
                                 </label>
                                 <input
@@ -75,10 +124,7 @@ export default function SignUpPage() {
                             </div>
 
                             <div>
-                                <label
-                                    htmlFor="email"
-                                    className="mb-2 block text-sm font-medium text-[#252C28]"
-                                >
+                                <label htmlFor="email" className="mb-2 block text-sm font-medium text-[#252C28]">
                                     Email address
                                 </label>
                                 <input
@@ -93,10 +139,7 @@ export default function SignUpPage() {
                             </div>
 
                             <div>
-                                <label
-                                    htmlFor="password"
-                                    className="mb-2 block text-sm font-medium text-[#252C28]"
-                                >
+                                <label htmlFor="password" className="mb-2 block text-sm font-medium text-[#252C28]">
                                     Password
                                 </label>
                                 <input
@@ -114,21 +157,31 @@ export default function SignUpPage() {
                                 </p>
                             </div>
 
+                            {error && (
+                                <p role="alert" className="rounded-xl bg-red-50 p-3 text-sm text-red-700">
+                                    {error}
+                                </p>
+                            )}
+
+                            {success && (
+                                <p role="status" className="rounded-xl bg-green-50 p-3 text-sm text-green-800">
+                                    {success}
+                                </p>
+                            )}
+
                             <button
                                 type="submit"
-                                className="w-full rounded-full bg-[#153D32] px-5 py-3.5 text-sm font-semibold text-white transition hover:bg-[#245B49]"
+                                disabled={loading}
+                                className="w-full rounded-full bg-[#153D32] px-5 py-3.5 text-sm font-semibold text-white transition hover:bg-[#245B49] disabled:cursor-not-allowed disabled:opacity-60"
                             >
-                                Create account
-                                <span className="ml-2" aria-hidden="true">↗</span>
+                                {loading ? "Creating account..." : "Create account"}
+                                {!loading && <span className="ml-2" aria-hidden="true">↗</span>}
                             </button>
                         </form>
 
                         <p className="mt-8 text-center text-sm text-[#747D75]">
                             Already have an account?{" "}
-                            <Link
-                                href="/signin"
-                                className="font-semibold text-[#153D32] underline-offset-4 hover:underline"
-                            >
+                            <Link href="/signin" className="font-semibold text-[#153D32] underline-offset-4 hover:underline">
                                 Sign in
                             </Link>
                         </p>
@@ -137,7 +190,6 @@ export default function SignUpPage() {
                             By continuing, you agree to our terms and privacy policy.
                         </p>
                     </div>
-
                 </div>
             </section>
         </main>

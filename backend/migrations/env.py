@@ -42,7 +42,9 @@ def run_migrations_offline() -> None:
     script output.
 
     """
-    url = settings.DATABASE_URL or config.get_main_option("sqlalchemy.url")
+    url = settings.MIGRATION_DATABASE_URL
+    if not url:
+        raise RuntimeError("MIGRATION_DATABASE_URL is not configured.")
     context.configure(
         url=url,
         target_metadata=target_metadata,
@@ -61,10 +63,10 @@ def run_migrations_online() -> None:
     and associate a connection with the context.
 
     """
-    database_url = settings.DATABASE_URL
+    database_url = settings.MIGRATION_DATABASE_URL
 
     if not database_url:
-        raise RuntimeError("DATABASE_URL is not configured.")
+        raise RuntimeError("MIGRATION_DATABASE_URL is not configured.")
 
     connectable = engine_from_config(
         {"sqlalchemy.url": database_url},
