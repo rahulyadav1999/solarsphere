@@ -51,7 +51,7 @@
 - [x] Create Sign In page.
 - [x] Create Sign Up page.
 - [x] Create Dashboard page.
-- [ ] Verify responsive layout and navigation.
+- [x] Verify responsive layout and navigation.
 
 ### Milestone 3: Backend Foundation
 
