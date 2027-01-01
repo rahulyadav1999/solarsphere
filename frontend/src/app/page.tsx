@@ -7,7 +7,7 @@ const features = [
     description:
       "Understand your property's solar potential and explore how sunlight can work for you.",
     link: "Explore rooftop assessment",
-    href: "#assessment",
+    href: "#experience",
   },
   {
     number: "02",
@@ -43,7 +43,7 @@ export default function Home() {
           </Link>
 
           <div className="hidden items-center gap-8 text-sm text-[#525C54] md:flex">
-            <a href="#assessment" className="transition hover:text-[#153D32]">
+            <a href="#experience" className="transition hover:text-[#153D32]">
               Rooftop assessment
             </a>
             <a href="#financial" className="transition hover:text-[#153D32]">
@@ -55,7 +55,7 @@ export default function Home() {
           </div>
 
           <a
-            href="#assessment"
+            href="#experience"
             className="rounded-full bg-[#153D32] px-5 py-3 text-sm font-medium text-white transition hover:bg-[#245B49]"
           >
             Get started <span aria-hidden="true">↗</span>
@@ -86,7 +86,7 @@ export default function Home() {
 
           <div className="mt-10 flex flex-wrap gap-4">
             <a
-              href="#assessment"
+              href="#experience"
               className="rounded-full bg-[#153D32] px-7 py-4 text-sm font-medium text-white transition hover:bg-[#245B49]"
             >
               Explore your solar potential ↗
@@ -143,7 +143,7 @@ export default function Home() {
 
       {/* Features */}
       <section
-        id="assessment"
+        id="experience"
         className="border-y border-[#E5E4DA] bg-[#EFEEE5] px-6 py-20 lg:px-10"
       >
         <div className="mx-auto max-w-7xl">
@@ -329,7 +329,7 @@ export default function Home() {
             </p>
           </div>
           <div className="flex flex-wrap gap-6 text-xs text-[#747D75]">
-            <a href="#assessment" className="hover:text-[#153D32]">Assessment</a>
+            <a href="#experience" className="hover:text-[#153D32]">Assessment</a>
             <a href="#financial" className="hover:text-[#153D32]">Financial planning</a>
             <a href="#benefits" className="hover:text-[#153D32]">Benefits</a>
             <a href="https://pmsuryaghar.gov.in/" target="_blank" rel="noopener noreferrer" className="hover:text-[#153D32]">
